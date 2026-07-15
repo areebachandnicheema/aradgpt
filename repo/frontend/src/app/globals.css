@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cabinet Grotesk', 'Space Grotesk', sans-serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+}
+
+* {
+  scrollbar-color: rgba(247, 247, 255, 0.2) transparent;
+}
+
+html, body {
+  background: #050508;
+  color: #F7F7FF;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Glass panel — the base surface used across the whole app */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 1px solid rgba(247,247,255,0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* The Orb — ARAD GPT's signature element. Used as brand mark, loading state,
+   and "thinking" indicator across chat, studio, and dashboard. */
+.orb {
+  position: relative;
+  border-radius: 9999px;
+  background: conic-gradient(from 180deg, #7C3AED, #22E1FF, #F7F7FF, #7C3AED);
+  filter: blur(0.3px);
+}
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  border-radius: 9999px;
+  background: inherit;
+  filter: blur(18px);
+  opacity: 0.6;
+  z-index: -1;
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+.orb.spinning {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.aurora-bg {
+  position: relative;
+  isolation: isolate;
+}
+.aurora-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: theme('backgroundImage.aurora-soft');
+  animation: drift 16s ease-in-out infinite;
+  z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb::after, .orb.spinning, .aurora-bg::before {
+    animation: none !important;
+  }
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #fff;
+}
