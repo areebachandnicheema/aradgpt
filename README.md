@@ -1,2 +1,0 @@
-# aradgpt
-An Ai
